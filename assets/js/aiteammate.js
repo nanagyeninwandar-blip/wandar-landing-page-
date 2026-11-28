@@ -13,7 +13,7 @@
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.nav__item')) closeDrops(); });
   var burger = document.getElementById('burger'), mMenu = document.getElementById('mobile-menu');
-  function setMenu(open) { mMenu.hidden = !open; burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  function setMenu(open) { if (open) document.documentElement.style.setProperty('--nav-b', Math.max(0, document.getElementById('nav').getBoundingClientRect().bottom) + 'px'); mMenu.hidden = !open; document.documentElement.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
   burger.addEventListener('click', function () { setMenu(mMenu.hidden); });
   mMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDrops(); setMenu(false); } });
@@ -24,7 +24,7 @@
   var iCards = iTrack.querySelectorAll('.impact__card');
   iCards.forEach(function (c, k) {
     var d = document.createElement('button');
-    d.type = 'button'; d.setAttribute('aria-label', 'Show card ' + (k + 1));
+    d.type = 'button'; d.tabIndex = -1; d.setAttribute('aria-label', 'Show card ' + (k + 1));
     d.addEventListener('click', function () { iTrack.scrollTo({ left: c.offsetLeft - iTrack.offsetLeft - 24, behavior: 'smooth' }); });
     iDots.appendChild(d);
   });
@@ -60,7 +60,7 @@
     var sig = founder.querySelector('.founder__sig');
     if (sig) {
       var name = sig.textContent;
-      sig.setAttribute('aria-label', name);
+      sig.setAttribute('role', 'img'); sig.setAttribute('aria-label', name);
       sig.innerHTML = name.split('').map(function (ch, k) {
         return '<span aria-hidden="true" style="--i:' + k + '">' + (ch === ' ' ? ' ' : ch) + '</span>';
       }).join('');
@@ -107,22 +107,31 @@
     var ANIM = { sales: 'assets/images/staging/Greeno%20Pose%20Animation%20Smooth.webp', marketing: 'assets/images/staging/Purply%20Pose%20Animation%20Smooth.webp', guest: 'assets/images/staging/Sunny%20Animation%20Smooth.webp', ops: 'assets/images/staging/Blu%20Animation%20Smooth.webp', growth: 'assets/images/staging/Beano%20Animation%20Smooth.webp' };
     var DUR = { sales: 5040, marketing: 4950, guest: 4800, ops: 5040, growth: 5040 };   // each GIF's real length (ms)
     function srcFor(k) { return ANIM[k] || 'assets/images/stage-' + k + '.webp'; }
-    order.forEach(function (k) { var im = new Image(); im.src = srcFor(k); });   // preload
+    function preloadNext(k) { var im = new Image(); im.src = srcFor(order[(order.indexOf(k) + 1) % order.length]); }   // fetch only the next pose, while the current one plays
     function setMotion(m) { sChar.className = 'stage__char' + (stReduce || ANIM[cur] ? '' : ' m-' + m); }
     function showJob(i) {
       setMotion(MATES[cur].jobs[i][2]);
     }
-    function showMate(k, auto) {
+    function showMate(k, auto, first) {
       cur = k; job = 0;
       avs.forEach(function (b) { var on = b.dataset.mate === k; b.classList.remove('is-on'); if (on) { b.style.setProperty('--gif', (DUR[k] || 6000) + 'ms'); void b.offsetWidth; b.classList.add('is-on'); } b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      sImg.classList.add('is-out'); setMotion('bob');
-      setTimeout(function () { sImg.classList.add('is-in'); sImg.classList.remove('is-out'); sImg.src = srcFor(k); sChar.dataset.mate = k; sImg.alt = MATES[k].alt; void sImg.offsetWidth; sImg.classList.remove('is-in'); showJob(0); }, 320);   // side step: out to the left, in from the right
+      if (first) { sChar.dataset.mate = k; sImg.alt = MATES[k].alt; showJob(0); }   // first load: the pose is already in the page, show it straight away
+      else { sImg.classList.add('is-out'); setMotion('bob'); }
+      if (!first) setTimeout(function () { sImg.classList.add('is-in'); sImg.classList.remove('is-out'); sImg.src = srcFor(k); sChar.dataset.mate = k; sImg.alt = MATES[k].alt; void sImg.offsetWidth; sImg.classList.remove('is-in'); showJob(0); }, 320);   // side step: out to the left, in from the right
       clearInterval(jobTimer); clearTimeout(mateTimer);
+      if (!first) preloadNext(k);
       jobTimer = setInterval(function () { job = (job + 1) % MATES[cur].jobs.length; showJob(job); }, 3200);
       mateTimer = setTimeout(function () { showMate(order[(order.indexOf(k) + 1) % order.length], true); }, 320 + (DUR[k] || 6000));   // moves on when the GIF ends
+      if (first) {   // first load: the page opens on a light still of frame one; the animated pose replaces it once downloaded, and the clock starts then
+        clearTimeout(mateTimer);
+        var a = new Image();
+        a.onload = function () { if (cur !== k) return; sImg.src = srcFor(k); preloadNext(k); clearTimeout(mateTimer); mateTimer = setTimeout(function () { showMate(order[(order.indexOf(k) + 1) % order.length], true); }, DUR[k] || 6000); };
+        var go = function () { a.src = srcFor(k); };   // after the page has loaded, so the first paint isn't waiting on it
+        if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+      }
     }
     avs.forEach(function (b) { b.addEventListener('click', function () { showMate(b.dataset.mate, false); }); });
-    showMate('sales', true);
+    showMate('sales', true, true);
   }
 })();
 
@@ -159,12 +168,17 @@
 
   function draw() {
     svg.textContent = '';
-    if (!desk.matches) { flow.style.height = ''; flow.style.removeProperty('--s'); return; }
-    var s = Math.min(1, flow.clientWidth / W);
-    flow.style.setProperty('--s', s);
-    var H = stage.offsetHeight;
-    flow.style.height = (H * s) + 'px';
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    // phones: the stage is not scaled; the same lines are drawn over the stacked layout
+    var mobile = !desk.matches, s, H, VW;
+    if (mobile) { flow.style.height = ''; flow.style.removeProperty('--s'); s = 1; VW = stage.clientWidth; H = stage.offsetHeight; }
+    else {
+      s = Math.min(1, flow.clientWidth / W);
+      flow.style.setProperty('--s', s);
+      H = stage.offsetHeight;
+      flow.style.height = (H * s) + 'px';
+      VW = W;
+    }
+    svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + H);
     var base = stage.getBoundingClientRect();
     function box(el) { var r = el.getBoundingClientRect(); return { x: (r.left - base.left) / s, y: (r.top - base.top) / s, w: r.width / s, h: r.height / s }; }
     var n = box(node), fd = box(field);
@@ -178,7 +192,11 @@
       [ny, '#d47b0f', 1]
     ]);
     var end = fd.y + fd.h;
-    grad(defs, 'wishBot', nb, end, [
+    if (mobile) { fd = box(flow.querySelector('.wish__h--out')); fd.y -= 14; end = fd.y; }
+    grad(defs, 'wishBot', nb, end, mobile ? [
+      [nb, '#d47b0f', 0.9],
+      [end, '#5a9762', 0.35]
+    ] : [
       [nb, '#d47b0f', 0.9],
       [fd.y + 30, '#5a9762', 0.6],
       [end, '#5a9762', 0]

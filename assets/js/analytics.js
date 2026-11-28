@@ -41,6 +41,7 @@
   // only exists on Netlify — local servers talk to PostHog directly.
   var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
+  function boot() {
   posthog.init(POSTHOG_KEY, {
     api_host: local ? POSTHOG_HOST : '/ingest',
     ui_host: POSTHOG_UI,
@@ -56,6 +57,13 @@
       else start();
     }
   });
+  }
+  // load PostHog off the critical path: on first interaction, or 3s after load
+  var booted = false, EV = ['pointerdown', 'keydown', 'touchstart'];   // page scroll is listened to separately: inner carousels scroll on their own
+  function bootOnce() { if (booted) return; booted = true; EV.forEach(function (t) { removeEventListener(t, bootOnce, true); }); removeEventListener('scroll', bootOnce); boot(); }
+  EV.forEach(function (t) { addEventListener(t, bootOnce, { capture: true, passive: true }); });
+  addEventListener('scroll', bootOnce, { passive: true });
+  if (document.readyState === 'complete') setTimeout(bootOnce, 3000); else addEventListener('load', function () { setTimeout(bootOnce, 3000); });
 
   // ── CONSENT BANNER ────────────────────────────────────────────────
   // PostHog keeps the answer in localStorage, so it is asked once.

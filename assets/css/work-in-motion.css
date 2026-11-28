@@ -500,7 +500,7 @@
 .wim .lc--web .lc-m--in{align-self:flex-start}
 .wim .lc--web .lc-typing i{background:#9a9a9a}
 .wim .lc-ai{align-self:flex-start;max-width:640px;font-size:13.5px;line-height:1.6;color:#1a1a1a;animation:wim-mIn .26s cubic-bezier(.2,.8,.3,1) both}
-.wim .lc-aimeta{margin-top:5px;font-size:11px;color:#8a8a8a}
+.wim .lc-aimeta{margin-top:5px;font-size:11px;color:#666}
 /* WhatsApp */
 .wim .lc-head--wa{padding:9px 14px 9px 10px;background:#fff;color:#111;border-bottom:1px solid #ecebe8}
 .wim .lc-back svg{width:20px;height:20px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1373,3 +1373,9 @@
 .wim .np-docs td{padding-top:4px;padding-bottom:4px}
 .wim .qf-icon{display:grid;place-items:center;width:34px;height:34px;flex:none}
 .wim .qf-icon svg{width:30px;height:30px}
+/* phones: demo artefacts keep their layout; wide tables and boards scroll sideways from the left */
+@media (max-width:620px){.wim .nr-props{flex-direction:column;gap:2px}.wim .np-k{width:92px}.wim .nr-props .np-k{width:92px;margin-right:0}.wim .nr-kpis>div{padding:7px 9px}.wim .nr-kpis span{display:block;line-height:1.3}.wim .scene.artifact .outcome-body:has(.ntbl),.wim .scene.artifact .outcome-body:has(.nboard){display:block;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}.wim .ntbl,.wim .nboard{width:max-content;min-width:100%;max-width:none;margin:0}.wim .nb-cols{grid-template-columns:repeat(4,150px)}}
+@media (max-width:620px){.wim .scene.artifact .outcome-body:has(.qf){display:block;overflow-x:auto;overflow-y:auto}.wim .qf{width:max-content;min-width:100%}.wim .itv-main{grid-template-columns:1fr;gap:12px;padding:0 14px 8px}.wim .itp{grid-template-columns:1fr;grid-template-rows:auto auto;overflow-y:auto}.wim .itp-hero{min-height:300px}.wim .itp-right{padding:13px 16px 10px}.wim .lc-body>*{overflow-wrap:anywhere}}
+@media (max-width:620px){.wim .npage .np-tbl{display:block;max-width:100%;overflow-x:auto}}
+@media (max-width:620px){.wim .lc--web .lc-m,.wim .lc--web .lc-ai,.wim .lc--wa .lc-m{max-width:85%}}
+@media (max-width:620px){.wim .lc--web .lc-m,.wim .lc-ai{font-size:14.5px}.wim .lc--wa .lc-m{font-size:14px}.wim .lc-meta{font-size:11.5px}.wim .is-team .tg-row .bubble.groupmsg{font-size:14.5px}.wim .is-team .tg-row .who{font-size:13.5px}.wim .is-team .tg-row .time{font-size:12px}}

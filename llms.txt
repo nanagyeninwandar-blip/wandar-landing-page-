@@ -1,35 +1,54 @@
 # Wandar
 
-> Wandar makes AI Safari Sales Rep: an AI sales teammate for owner-led and boutique safari operators across Eastern and Southern Africa. AI Safari Sales Rep does the sales work on every enquiry that travelers start on the operator's WhatsApp and website, 24/7, so every traveler gets the attention they need and human safari experts get more time for the work that needs their judgment.
+> Wandar builds AI teammates for small, owner-led and boutique safari businesses in Eastern and Southern Africa. An AI teammate is like a new employee, powered by AI: you hire it to do a specific job in your safari business, and it does that work alongside your team. AI teammates are still in development; Wandar is in early access.
 
-## What AI Safari Sales Rep does
+## The five AI teammates
 
-- Replies to every enquiry on the operator's WhatsApp and website chat, 24/7.
-- Gets to know the traveler: why they want to go, what they like, what they can spend, and what matters most.
-- Answers questions and explains choices.
-- Notices when a traveler is unsure and talks through their worries, such as price, dates or the wrong choice.
-- Sends a traveler brief to a human safari expert, so the first itinerary is personalized, not generic.
+- Sales Rep: gives every interested traveler consistent sales attention on the operator's website and WhatsApp, 24/7.
+- Marketing Rep: helps the operator attract more relevant travelers and improve their visibility across digital channels.
+- Business Ops Rep: keeps the everyday admin and operational work of the safari business moving.
+- Guest Care Rep: gives confirmed guests consistent attention before, during and after their safari.
+- Growth Rep: recovers missed sales and generates revenue from existing prospects and past customers.
 
-## What AI Safari Sales Rep does not do
+Each teammate works alongside the operator's team, uses information from emails, spreadsheets and documents, and handles its assigned work from start to finish.
 
-- Design itineraries, make recommendations on the operator's behalf, or set prices. Human safari experts stay responsible for those.
-- Replace the operator's team. AI Safari Sales Rep adds sales capacity.
-- Follow up with travelers who go quiet. AI Safari Sales Rep handles the conversations travelers start.
-- Act as a chatbot that only answers questions or collects contact details.
+## What Wandar is not
 
-## Who AI Safari Sales Rep is for
+- Not a chatbot. A chatbot answers questions; a Wandar teammate does a job.
+- Not a replacement for the operator's team. AI teammates take on the work competing for the team's time, so people can focus on advising travelers, designing safaris and building relationships that lead to bookings.
 
-Owner-led and boutique safari operators based in Eastern and Southern Africa.
+## Control and approval
 
-## Setup
+- The Sales Rep replies to traveler enquiries on its own. When it is unsure about a response, it asks the operator's team first, and in some conversations it brings a member of the team in.
+- For every other teammate, nothing gets sent without the operator's approval. They share their work with the team and wait for approval whenever something has to be sent out.
+- Before it acts, a teammate checks its work against the operator's approved information and policies. It does not make up rates, availability or guarantees. If something is missing or unclear, it asks the team.
 
-Operators do not need to train AI Safari Sales Rep on safari or on selling. They share information about what they offer: their safaris, destinations and experiences.
+## Where AI teammates work
+
+On WhatsApp, where each teammate works with the operator directly, and in the team group on Telegram. They connect to the tools their job needs, such as the website, email inbox, CRM or booking system, Google Sheets, Google Drive, social media accounts and review sites. Operators who do not use these tools can share business documents such as rate cards and price lists.
+
+## How a teammate learns the business
+
+Like a new employee. When it starts, it asks only for the documents and access its job needs. When something comes up that it does not know, it asks the team, then remembers the answer. If a policy changes, the operator tells it and it uses the new version.
+
+## Data
+
+Each business's information is kept separate from every other business. Each teammate only accesses the systems and information its job needs.
+
+## Pricing
+
+A monthly subscription for each job the operator hires a teammate to do. Operators can hire one teammate and add others when their business needs them.
+
+## Languages
+
+Multilingual conversations are a planned future capability.
 
 ## Availability
 
-Wandar is in early access. A small group of safari operators is being invited to use AI Safari Sales Rep and help shape the product.
+AI teammates are still in development. Operators can sign up for early access, and Wandar will contact them when a teammate is ready for their business.
 
 ## Contact
 
 - Website: https://www.getwandar.com/
+- Founder's note: https://www.getwandar.com/#founder
 - To request early access or ask a question, use "Interested? Let's chat" or "Contact us" on the website.

@@ -1,5 +1,5 @@
 // Wandar "work in motion" product walkthrough — engine and sample data from the approved V26 prototype (Notion: Wandar Landing Page Copy §06).
-(function(){
+function wimBoot(){
 if(!document.querySelector("#wimStage"))return;
 const C=(label,channel,messages)=>({kind:'chat',label,channel,messages});const T=(label,messages)=>({kind:'team',label,channel:'Safari team',messages});const A=(label,title,intro,rows,out,bars=false,cat='')=>({kind:'artifact',label,title,intro,rows,out,bars,cat});const W=(label,title,steps)=>({kind:'steps',label,title,steps});const M=(label,subject,messages)=>({kind:'mail',label,subject,messages});const mail=(from,to,time,text,attach)=>({from,to,time,text,attach,rep:from==='rep'});const m=(name,text,file)=>({name,text,file});const file=(title,kind='Report')=>({title,kind});const job=(name,scope,scenes)=>({name,scope,scenes});
 const AV=(label,own)=>({kind:'artifact',label,own});   // an extra artefact inside a job (a workspace draft, a guide); '=' shows the job's own outcome
@@ -463,7 +463,7 @@ const JOB_ICO={
  'Repeat customers':'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.3a4.5 4.5 0 0 1 4.5 4.4"/>',
  'Revenue insights':'<path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/>'};
 function jobIco(n){const d=JOB_ICO[n];return d?`<svg class="wp-ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`:'';}
-function layoutPills(tile,a){const box=tile.querySelector('.pills');if(!box)return;const ps=[...box.querySelectorAll('.wim-pill')],n=ps.length;if(!n||!ps[0].offsetWidth)return;const G=10,w=ps.map(p=>p.offsetWidth);const x=new Array(n);x[a]=-w[a]/2;let r=w[a]/2+G,l=-w[a]/2-G;const ds=ps.map((p,k)=>{let d=((k-a)%n+n)%n;if(d>n/2)d-=n;return d;});
+function layoutPills(tile,a){const box=tile.querySelector('.pills');if(!box)return;box.scrollLeft=0;const ps=[...box.querySelectorAll('.wim-pill')],n=ps.length;if(!n||!ps[0].offsetWidth)return;const G=10,w=ps.map(p=>p.offsetWidth);const x=new Array(n);x[a]=-w[a]/2;let r=w[a]/2+G,l=-w[a]/2-G;const ds=ps.map((p,k)=>{let d=((k-a)%n+n)%n;if(d>n/2)d-=n;return d;});
   for(let d=1;d<=n;d++){const k=(a+d)%n;if(ds[k]===d){x[k]=r;r+=w[k]+G;}}
   for(let d=1;d<=n;d++){const k=((a-d)%n+n)%n;if(ds[k]===-d){l-=w[k];x[k]=l;l-=G;}}
   ps.forEach((p,k)=>{const old=p.dataset.d===undefined?null:+p.dataset.d;const jump=old!==null&&Math.abs(old-ds[k])>1;p.dataset.d=ds[k];p.classList.toggle('is-far',Math.abs(ds[k])>1);
@@ -510,4 +510,12 @@ document.querySelectorAll('.epics__list li').forEach(li=>{
   [...li.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(n=>{const t=document.createElement('span');t.className='ep-t';t.textContent=n.textContent;n.replaceWith(t);});   // label in its own span so hover can recolour it instantly
   li.addEventListener('click',()=>{const s=states[ri];s.job=ji;s.scene=0;s.elapsed=0;showFn(roles[ri].cat,true);document.getElementById('functions').scrollIntoView({behavior:'smooth',block:'start'});});
 });
+}
+// start the walkthrough once the page has painted and loaded, or sooner if it comes near view or a hero job is clicked
+(function(){let done=false;const go=()=>{if(done)return;done=true;wimBoot();};
+document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.epics__list li'))go();},true);
+const fn=document.getElementById('functions');
+if(fn&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go();}},{rootMargin:'1000px 0px'});io.observe(fn);}
+const idle=()=>('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:2000}):setTimeout(go,300);
+if(document.readyState==='complete')idle();else addEventListener('load',idle);
 })();

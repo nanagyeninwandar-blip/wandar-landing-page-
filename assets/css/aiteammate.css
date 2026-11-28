@@ -8,7 +8,7 @@
   --green-mid:#45704c;
   --sand:#f2e4cf;
   --text-primary:#2d4d31;
-  --text-mute:#7d8f7f;
+  --text-mute:#66776a;
   --text-body:#4a6450;
   --dark-bg:#2d4d31;
   --off-white:#fff5ea;
@@ -203,7 +203,7 @@ button{font:inherit;cursor:pointer}
 .founder .founder__lock{gap:14px}
 .founder .founder__lock img{height:54px;margin-right:-14px}
 .founder__lock .flock__div{height:52px;background:rgba(255,255,255,.35)}
-.founder__lock .flock__tag{font-size:15px;color:rgba(255,255,255,.85)}
+.founder__lock .flock__tag{font-size:15px;color:#fff}
 .founder__quote{margin:0;max-width:none}
 .founder__quote p{margin:0;font-size:clamp(21px,1.85vw,26px);line-height:1.5;letter-spacing:-.005em;font-weight:300;text-wrap:pretty;text-align:justify}
 .founder__quote strong{font-weight:600}
@@ -387,11 +387,11 @@ button{font:inherit;cursor:pointer}
 .fsoc a:hover{background:var(--safari-secondary)}
 .fsoc svg{width:15px;height:15px}
 .fcol{display:flex;flex-direction:column;gap:12px}
-.fcol span{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--safari-secondary);margin-bottom:8px}
+.fcol span{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f0b060;margin-bottom:8px}
 .fcol a{font-size:14px;color:rgba(255,255,255,.75)}
 .fcol a:hover{color:#fff}
 .fcol em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:1px 6px;margin-left:4px}
-.flegal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.1);padding:24px 0;font-size:13px;color:rgba(255,255,255,.55)}
+.flegal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.1);padding:24px 0;font-size:13px;color:#b7c3b8}
 .flegal p{margin:0}
 .flegal div{display:flex;gap:20px}
 .flegal a:hover{color:#fff}
@@ -715,6 +715,7 @@ button{font:inherit;cursor:pointer}
 .hero__av:focus-visible img{outline:2px solid #f0a24a;outline-offset:2px}
 .hero__band .hero__txt{position:relative;z-index:1}
 @media (max-width:1023px){.hero__stage{position:relative;right:auto;top:auto;transform:none;width:min(340px,80vw);height:420px;margin:0 auto 32px}.stage__card{left:-6%}}
+@media (max-width:1023px){.hero__band{display:flex;flex-direction:column}.hero__stage{order:2;width:min(260px,70vw);height:320px;margin:36px auto 0}}
 @media (prefers-reduced-motion:reduce){.stage__char,.stage__shadow,.stage__dot{animation:none!important}}
 /* hero teammate circles a little bigger */
 .hero__av img{width:46px;height:46px}
@@ -967,7 +968,7 @@ button{font:inherit;cursor:pointer}
 .topstrip span{opacity:.85}
 .topstrip i{font-style:normal;transition:transform .2s}
 .topstrip:hover i{transform:translateX(3px)}
-@media (max-width:639px){.topstrip{font-size:13px;padding:10px 16px}.topstrip span{display:none}}
+@media (max-width:639px){.topstrip{display:block;font-size:13px;padding:10px 16px}.topstrip b{display:block}}
 
 /* founder note as a letter: text column left, signature under the last line, photo on the right */
 @media (min-width:900px){
@@ -979,3 +980,41 @@ button{font:inherit;cursor:pointer}
   .founder__who{grid-column:2;grid-row:4;justify-self:end;width:320px;margin-top:-16px;margin-bottom:60px}
   .founder__sig{white-space:nowrap}
 }
+@media (max-width:620px){.founder__top{flex-direction:column;align-items:flex-start;gap:28px}.founder__lock .flock__tag{white-space:nowrap}}
+@media (max-width:620px){.wish__tiles{gap:14px 12px}.wish__tiles li{width:72px;height:76px;padding:6px 3px;border-radius:13px;box-shadow:0 0 0 4px #f5f1ea,0 1px 2px rgba(45,77,49,.06)}.wish__tiles svg{width:24px;height:24px;padding:4px}.wish__tiles span{font-size:9.5px}.wish__cards{gap:8px 6px}.wish__cards li{height:30px;padding:0 10px 0 6px;gap:6px;font-size:11.5px}.wish__cards i{width:15px;height:15px}.wish__cards i::after{left:4px;top:1px;width:3.5px;height:7px}}
+@media (max-width:620px){.wish__cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wish__cards li{height:auto;min-height:38px;padding:6px 8px 6px 7px;white-space:normal;line-height:1.25;text-align:left}.wish__cards li:last-child{grid-column:1/-1;justify-self:center}}
+/* mobile menu: two expandable sections (Product, Resources) */
+.nav__mobile{padding:0 24px 24px}
+.nav__acc{border-bottom:1px solid var(--line)}
+.nav__acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:22px;font-weight:500;letter-spacing:-.01em;color:var(--text-primary);cursor:pointer}
+.nav__acc summary::-webkit-details-marker{display:none}
+.nav__acc summary i{font-style:normal;font-size:20px;color:var(--green-mid,#45704c);transition:transform .2s}
+.nav__acc[open] summary i{transform:rotate(180deg)}
+.nav__acc-list{display:flex;flex-direction:column;padding:0 0 16px 22px}
+.nav__mobile .nav__acc-list a,.nav__mobile .nav__acc-list span{padding:11px 0;font-size:16px}
+.nav__acc-h{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--green-mid,#45704c)}
+.nav__mobile .nav__cta--m{margin-top:24px}
+/* mobile menu fills the screen under the nav; the page behind it does not scroll */
+@media (max-width:1023px){.nav__mobile{position:fixed;left:0;right:0;top:var(--nav-b,72px);bottom:0;z-index:99;background:#fff;overflow-y:auto;overscroll-behavior:contain}html.menu-open{overflow:hidden}}
+/* mobile menu: burger turns into a close (X) button, ivory background, CTA lower */
+.nav__burger span{transition:transform .25s ease,opacity .2s ease}
+.nav__burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav__burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav__burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1023px){.nav__mobile{background:var(--ivory)}.nav__mobile .nav__cta--m{margin-top:44px}}
+/* phones: the wishlist tiles flow into the Wandar node with the same drawn lines as desktop */
+@media (max-width:979.98px){.wish__stage{position:relative;left:0;top:0}.wish__lines{display:block}.wish__node::before,.wish__node::after{display:none}.wish__core{margin-top:150px}.wish__tiles li{position:relative;left:0;top:0;z-index:2}.wish__h--out{position:relative;left:0;top:0;z-index:2}}
+/* phones: founder photo on the left, larger; name and role to its right */
+@media (max-width:620px){.founder__foot{flex-direction:row;align-items:flex-end;gap:16px}.founder__photo{order:-1;width:226px}.founder__sig{white-space:nowrap}}
+@media (max-width:620px){.founder .founder__lock{display:none}}
+/* wishlist tiles: spread the columns further apart */
+@media (max-width:979.98px){.wish__tiles{column-gap:calc((100% - 402px) / 4)}}
+@media (max-width:620px){.wish__tiles{margin-left:-14px;margin-right:-14px;column-gap:calc((100% - 267px) / 3)}.wish__tiles li{width:66px;height:70px;padding:5px 3px;border-radius:12px}.wish__tiles svg{width:22px;height:22px;padding:4px}.wish__tiles span{font-size:9px}}
+/* phones: hero headline keeps its three lines (Grow your safari / business with / AI teammates.) — size follows the screen width */
+@media (max-width:620px){.hero__band .hero__l,.hero__band .hero__h em{white-space:nowrap}.hero__band .hero__h{font-size:min(3.2rem,calc((100vw - 48px) / 7.6))}}
+
+/* footer: brand on its own row, then the two link columns side by side */
+@media (max-width:1100px){.fmain{grid-template-columns:1fr 1fr}.fbrand{grid-column:1 / -1}}
+
+/* team intro: both edges in line, like the founder note (not on phones: the narrow column leaves wide gaps) */
+@media (min-width:640px){.team__side p{text-align:justify}}
