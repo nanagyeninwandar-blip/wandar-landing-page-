@@ -294,8 +294,9 @@ button{font:inherit;cursor:pointer}
 .team__nav .circ:hover{background:var(--text-primary);border-color:var(--text-primary);color:#fff;transform:translateY(-2px)}
 .circ--light{background:rgba(255,255,255,.65);border-color:rgba(35,61,39,.12)}
 
-.team__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100% - 1200px)/2)) 8px;scroll-padding-inline:max(24px,calc((100% - 1200px)/2));scrollbar-width:none;zoom:.86} /* cards shown slightly smaller, matching the walkthrough */
+.team__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100% - 1200px)/2)) 8px;scrollbar-width:none;zoom:.86} /* cards shown slightly smaller, matching the walkthrough */
 .team__track::-webkit-scrollbar{display:none}
+@media (min-width:1800px){.team__track{padding-inline:24px;scroll-padding-inline:24px;justify-content:center}} /* all five cards fit: centre the row */
 .tm{position:relative;flex:0 0 340px;border-radius:14px;overflow:hidden;scroll-snap-align:start;background:var(--bot);display:flex;flex-direction:column;transition:transform .3s}
 .tm:hover{transform:translateY(-4px)}
 /* the card art (mascot + its own gradient) sits between a header band in its top colour and a footer in its bottom colour */
