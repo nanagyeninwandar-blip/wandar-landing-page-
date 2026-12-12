@@ -1379,3 +1379,74 @@
 @media (max-width:620px){.wim .npage .np-tbl{display:block;max-width:100%;overflow-x:auto}}
 @media (max-width:620px){.wim .lc--web .lc-m,.wim .lc--web .lc-ai,.wim .lc--wa .lc-m{max-width:85%}}
 @media (max-width:620px){.wim .lc--web .lc-m,.wim .lc-ai{font-size:14.5px}.wim .lc--wa .lc-m{font-size:14px}.wim .lc-meta{font-size:11.5px}.wim .is-team .tg-row .bubble.groupmsg{font-size:14.5px}.wim .is-team .tg-row .who{font-size:13.5px}.wim .is-team .tg-row .time{font-size:12px}}
+
+/* Sales prospecting: the buying signal as a LinkedIn post; key lines are marked as the Sales Rep reads them */
+.wim .lip{max-width:640px;margin-top:6px!important;text-align:left;margin:0 auto;font-family:Inter,system-ui,sans-serif;color:#1d2226}
+.wim .lip-bar{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#fff;border:1px solid #e3e2df;border-bottom:0;border-radius:10px 10px 0 0}
+.wim .lip-logo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:4px;background:#0a66c2;color:#fff;font-weight:700;font-size:15px;letter-spacing:-.04em;line-height:1}
+.wim .lip-search{flex:0 1 220px;height:26px;padding:0 12px;border-radius:4px;background:#edf3f8;color:#5e6670;font-size:12.5px;line-height:26px}
+.wim .lip-post{background:#fff;border:1px solid #e3e2df;border-radius:0 0 10px 10px;padding:20px 22px 6px}
+.wim .lip-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.wim .lip-av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #e3e2df}
+.wim .lip-head div,.wim .lip-head b,.wim .lip-head small{flex:1;min-width:0;text-align:left}
+.wim .lip-head b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.wim .lip-deg{font-weight:400;font-size:13.5px;color:#666}
+.wim .lip-head small{display:block;font-size:12.5px;line-height:1.35;color:#666}
+.wim .lip-time{display:flex!important;align-items:center;gap:4px}
+.wim .lip-time svg{width:12px;height:12px;fill:none;stroke:#666;stroke-width:1.2}
+.wim .lip-follow{font-size:14px;font-weight:600;color:#0a66c2;white-space:nowrap}
+.wim .lip-text p{margin:0 0 12px;font-size:16px;line-height:1.55;text-align:left}
+.wim .lip-text p:last-child{color:#0a66c2;font-weight:600}
+.wim .lip-sig{color:inherit;background:linear-gradient(#fbe7a1,#fbe7a1) no-repeat 0 85%/0 45%;animation:lipMark .7s ease forwards;padding:0 1px}
+@keyframes lipMark{to{background-size:100% 45%}}
+.wim .lip-foot{display:flex;align-items:center;gap:18px;padding:10px 0 8px;border-top:1px solid #ebebea;font-size:13.5px;font-weight:600;color:#666}
+.wim .lip-stat{display:inline-flex;align-items:center;gap:6px}
+.wim .lip-stat svg{width:19px;height:19px;fill:none;stroke:#666;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.wim .lip-rx{margin-left:auto;display:inline-flex;align-items:center}
+.wim .lip-rx i{width:17px;height:17px;border-radius:50%;border:1.5px solid #fff;margin-left:-5px}
+.wim .lip-rx i.r1{background:#378fe9}.wim .lip-rx i.r2{background:#44712e}.wim .lip-rx i.r3{background:#df704d}
+@media (prefers-reduced-motion:reduce){.wim .lip-sig{animation:none;background-size:100% 45%}}
+
+/* Outbound sales: the multichannel outreach sequence, with the step waiting for approval opened */
+.wim .seq .np-title{margin:0 0 6px}
+.wim .seq{text-align:left}
+.wim .seq-steps{position:relative;margin:2px 0 8px}
+.wim .seq-steps:before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:1.5px;background:#e4e3df}
+.wim .seq-step{position:relative;display:flex;gap:10px;padding:2px 0}
+.wim .seq-ic{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e1e0dc;color:#55534e}
+.wim .seq-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.wim .seq-li{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:3px;background:#0a66c2;color:#fff;font-weight:700;font-size:10.5px;letter-spacing:-.04em;line-height:1}
+.wim .seq-main{flex:1;min-width:0}
+.wim .seq-line{display:flex;align-items:center;gap:8px;min-height:28px;font-size:13px;color:var(--n-ink)}
+.wim .seq-line b{font-weight:600}
+.wim .seq-date{flex:1;color:var(--n-mute);font-size:12px}
+.wim .seq-prev{margin:0;font-size:12.5px;line-height:1.45;color:var(--n-mute)}
+.wim .seq-mail{margin:1px 0 1px;padding:7px 11px;border:1px solid #e6e5e1;border-radius:8px;background:#fff;font-size:12.5px;line-height:1.45;color:var(--n-ink)}
+.wim .seq-mail b{display:block;margin-bottom:4px;font-weight:600}
+.wim .seq-mail p{margin:0 0 3px}
+.wim .seq-mail p:last-child{margin:0}
+
+/* Five-column record boards (prospects, outreach) */
+.wim .nb-cols.is-5{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.nb-col--purple{background:#f8f5fb}
+.nb-col--orange{background:#fcf6ef}
+@media (max-width:620px){.wim .nb-cols.is-5{grid-template-columns:repeat(5,150px)}}
+
+.wim .lip-cm{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;text-align:left}
+.wim .lip-cav{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e9e5f3;color:#4b3f72;font-weight:600;font-size:11.5px}
+.wim .lip-cm:nth-of-type(odd) .lip-cav{background:#e2efe6;color:#2f5d3c}
+.wim .lip-cb{flex:1;min-width:0;background:#f2f2f2;border-radius:0 8px 8px 8px;padding:7px 10px}
+.wim .lip-cb b{display:block;font-size:13px;font-weight:600;line-height:1.3}
+.wim .lip-cb small{display:block;font-size:11.5px;color:#666;line-height:1.3}
+.wim .lip-cb p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+.wim .lip-ct{font-size:11.5px;color:#666;padding-top:6px}
+.wim .lip-foot{margin-bottom:10px}
+/* Sales insights report: Inbound / Outbound view tabs; the script adds .is-out after ~4s */
+.wim .nr-tabs{display:flex;gap:18px;border-bottom:1px solid var(--n-line);margin:8px 0 12px;font-size:13.5px;font-weight:500}
+.wim .nr-tabs span{padding:3px 1px 7px;margin-bottom:-1px;color:var(--n-mute);border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
+.wim .nr-tabs span:first-child,.wim .nr.is-out .nr-tabs span:last-child{color:var(--n-ink);border-bottom-color:var(--n-ink)}
+.wim .nr.is-out .nr-tabs span:first-child{color:var(--n-mute);border-bottom-color:transparent}
+.wim .nr-panes{flex:1;display:grid;min-height:0}
+.wim .nr-pane{grid-area:1/1;display:flex;flex-direction:column;min-height:0;transition:opacity .3s,visibility .3s}
+.wim .nr-pane:last-child,.wim .nr.is-out .nr-pane:first-child{opacity:0;visibility:hidden}
+.wim .nr.is-out .nr-pane:last-child{opacity:1;visibility:visible}
