@@ -47,8 +47,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@0;1&display=swap" /></noscript>
 <link rel="preload" as="image" href="assets/images/staging/greeno-still.webp" fetchpriority="high" />
-<link rel="stylesheet" href="assets/css/aiteammate.css?v=20261129a" />
-<link rel="stylesheet" href="assets/css/work-in-motion.css?v=20261212w" />
+<link rel="stylesheet" href="assets/css/aiteammate.css?v=20261221f" />
+<link rel="stylesheet" href="assets/css/work-in-motion.css?v=20261219n" />
 <link rel="stylesheet" href="assets/css/modals.css?v=20261126a" />
 <script type="application/ld+json">
 {
@@ -288,15 +288,15 @@
       <symbol id="wi-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V12M12 16.5V7.5M17 16.5v-6"/></symbol>
     </svg>
     <div class="wrap">
-      <div class="wish__flow" id="wishFlow">
+      <div class="wish__flow is-v" id="wishFlow">
         <div class="wish__stage">
           <svg class="wish__lines" aria-hidden="true"></svg>
           <div class="wish__intro">
-            <h2 class="h2 wish__h">See more of what you’ve imagined<br>for your safari business <span class="mute">become possible</span></h2>
+            <h2 class="h2 wish__h">See more of what you’ve imagined <br>for your safari business<br><span class="mute">become possible</span></h2>
           </div>
           <div class="wish__arc">
             <p class="wish__eyebrow">Safari Operator Wishlist</p>
-            <p class="wish__sub">Think of all the things you’ve always wanted to do <span style="white-space:nowrap">for your safari business</span> but never had the time or capacity for.</p>
+            <p class="wish__sub">Think of all the things you’ve always wanted to do for your safari business,<br>but never had the time or capacity for.</p>
             <ul class="wish__tiles">
               <li class="wt-c1" style="--x:240;--y:214"><svg><use href="#wi-chat"/></svg><span>24/7 Enquiry Response</span></li>
               <li class="wt-c5" style="--x:312;--y:82"><svg><use href="#wi-bookings"/></svg><span>More Bookings</span></li>
@@ -491,7 +491,9 @@
       </div>
       <img class="tm__img" src="assets/images/team-sales.jpg" alt="AI Sales Rep mascot" loading="lazy" />
       <div class="tm__foot">
-        <p>Gives every interested traveler consistent sales attention on your website and WhatsApp, 24/7.</p>
+        <p class="tm__can">What I can do:</p>
+        <ul class="tm__jobs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg><span>Answer traveler enquiries</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg><span>Find potential customers</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6 17-4.5-6.5-6.5-4.5z"/></svg><span>Reach out to new prospects</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 5-5"/></svg><span>Qualify sales enquiries</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.5M12 17h.01"/></svg><span>Answer safari planning questions</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.3z"/><path d="M9 12l2 2 4-4"/></svg><span>Address traveler concerns</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.3a4.5 4.5 0 0 1 4.5 4.4"/></svg><span>Find potential travel agency partners</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5"/></svg><span>Keep track of sales conversations</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16v-4M12 16V7.5M17 16v-6"/></svg><span>Identify why enquiries don’t convert</span></li></ul>
+        <button class="tm__more" type="button" aria-expanded="false">And many more…</button>
       </div>
     </article>
     <article class="tm" style="--top:#deadfc;--bot:#feede6">
@@ -500,7 +502,9 @@
       </div>
       <img class="tm__img" src="assets/images/team-marketing.jpg" alt="AI Marketing Rep mascot" loading="lazy" />
       <div class="tm__foot">
-        <p>Helps you attract more relevant travelers and improve your visibility across digital channels.</p>
+        <p class="tm__can">What I can do:</p>
+        <ul class="tm__jobs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/></svg><span>Create social media content</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 8.5h18M6 6.5h.01M8.3 6.5h.01M7 12h6M7 15.5h10"/></svg><span>Improve your website content</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg><span>Improve your search visibility</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Create email campaigns</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L19.5 3.5M16 7l2.5 2.5M13.8 9.2l2 2"/></svg><span>Research keywords</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Create content calendars</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5H6A2.5 2.5 0 0 1 3.5 13V7A2.5 2.5 0 0 1 6 4.5h8A2.5 2.5 0 0 1 16.5 7v1"/><path d="M11 11.5a2 2 0 0 1 2-2h5.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H18v2l-2.6-2H13a2 2 0 0 1-2-2z"/></svg><span>Monitor online traveler conversations</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8z"/></svg><span>Draft replies to online reviews</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16v-4M12 16V7.5M17 16v-6"/></svg><span>Track marketing performance</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Research your competitors</span></li></ul>
+        <button class="tm__more" type="button" aria-expanded="false">And many more…</button>
       </div>
     </article>
     <article class="tm" style="--top:#60c4fd;--bot:#fdeede">
@@ -509,7 +513,9 @@
       </div>
       <img class="tm__img" src="assets/images/team-ops.jpg" alt="AI Business Ops Rep mascot" loading="lazy" />
       <div class="tm__foot">
-        <p>Keeps the everyday admin and operational work of your safari business moving.</p>
+        <p class="tm__can">What I can do:</p>
+        <ul class="tm__jobs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="5.5" r="2"/><path d="M8 18.5h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg><span>Prepare quotes and itinerary documents</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2.6-7.2A1.5 1.5 0 0 1 7 4.8h10a1.5 1.5 0 0 1 1.4 1l2.6 7.2v5.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 13h5l1.3 2.5h5.4L16 13h5"/></svg><span>Monitor your business inbox</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5"/></svg><span>Keep track of unfinished work</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 5-5"/></svg><span>Verify supplier rates and policies</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5A.5.5 0 0 1 6.5 20V4A.5.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8h4.5M9.5 12.5h5M9.5 16h5"/></svg><span>Prepare reservation requests</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg><span>Track booking confirmations</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17"/></svg><span>Organize business documents</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg><span>Track invoices and outstanding payments</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Monitor deadlines and renewals</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.5l8-5 8 5V20"/><path d="M9.5 20v-5.5h5V20M3 20h18"/></svg><span>Keep supplier information up to date</span></li></ul>
+        <button class="tm__more" type="button" aria-expanded="false">And many more…</button>
       </div>
     </article>
     <article class="tm" style="--top:#feef7c;--bot:#feefdd">
@@ -518,7 +524,9 @@
       </div>
       <img class="tm__img" src="assets/images/team-guest-v2.jpg" alt="AI Guest Care Rep mascot" loading="lazy" />
       <div class="tm__foot">
-        <p>Gives confirmed guests consistent attention before, during and after their safari.</p>
+        <p class="tm__can">What I can do:</p>
+        <ul class="tm__jobs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/></svg><span>Answer guest questions</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Help guests prepare for their safari</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Check in with guests during their trip</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10-7.5 10z"/></svg><span>Welcome newly booked guests</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M4 12.5h16"/></svg><span>Provide personalized packing advice</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Send preparation reminders</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5h6M8 4.5h8a2 2 0 0 1 2 2V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V6.5a2 2 0 0 1 2-2z"/><path d="M9 10l1.3 1.3L12.8 9M9 15l1.3 1.3 2.5-2.3"/></svg><span>Collect missing guest information</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.3z"/><path d="M9 12l2 2 4-4"/></svg><span>Follow up on guest concerns</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5H6A2.5 2.5 0 0 1 3.5 13V7A2.5 2.5 0 0 1 6 4.5h8A2.5 2.5 0 0 1 16.5 7v1"/><path d="M11 11.5a2 2 0 0 1 2-2h5.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H18v2l-2.6-2H13a2 2 0 0 1-2-2z"/></svg><span>Collect guest feedback</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8z"/></svg><span>Request reviews after a safari</span></li></ul>
+        <button class="tm__more" type="button" aria-expanded="false">And many more…</button>
       </div>
     </article>
     <article class="tm" style="--top:#fd9941;--bot:#fdebce">
@@ -527,7 +535,9 @@
       </div>
       <img class="tm__img" src="assets/images/team-growth.jpg" alt="AI Growth Rep mascot" loading="lazy" />
       <div class="tm__foot">
-        <p>Recovers missed sales and generates revenue from existing prospects and past customers.</p>
+        <p class="tm__can">What I can do:</p>
+        <ul class="tm__jobs"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5A.5.5 0 0 1 6.5 20V4A.5.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8h4.5M9.5 14.5h5M12.5 12l2.2 2.5-2.2 2.5"/></svg><span>Follow up on outstanding quotes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg><span>Reconnect with interested travelers</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.3a4.5 4.5 0 0 1 4.5 4.4"/></svg><span>Bring past customers back</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>Find missed sales opportunities</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.5M12 17h.01"/></svg><span>Find out why travelers haven’t booked</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6.3z"/><path d="M9 12l2 2 4-4"/></svg><span>Address outstanding sales concerns</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12"/><path d="M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/></svg><span>Identify repeat booking opportunities</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg><span>Track recovered bookings</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg><span>Find ways to grow revenue</span></li></ul>
+        <button class="tm__more" type="button" aria-expanded="false">And many more…</button>
       </div>
     </article>
   </div>
@@ -556,20 +566,92 @@
   </div>
 </section>
 
-<!-- ═══════════════ 7. CTA SAFARI PASS (two stacked tickets) ═══════════════ -->
-<section class="cta" id="contact">
-  <div class="cta__stack">
-    <div class="cta__back" aria-hidden="true"></div>
-    <div class="cta__card">
-      <div class="cta__body">
-        <h2 class="cta__h">Ready to hire your first AI teammate?</h2>
-        <div class="cta__btns">
-          <a href="#contact" class="btn btn--orange btn--sm" onclick="openModal('interest');return false;">Let’s chat</a>
-          <a href="#team" class="btn btn--line btn--sm">Meet your AI teammates</a>
-        </div>
-      </div>
-      <div class="cta__stub"><img class="cta__team" loading="lazy" decoding="async" src="assets/images/team-mascots.webp" alt="The five Wandar AI teammates" width="775" height="437" /></div>
+<!-- ═══════════════ 6b. HUMAN HIRE vs AI TEAMMATE (on the green, straight into the CTA) ═══════════════ -->
+<section class="cmp" id="compare">
+  <div class="wrap">
+    <h2 class="dark__h cmp__h">Grow your safari business <span class="dark__mute">with AI teammates.</span></h2>
+    <p class="cmp__sub">Get more work done, get around to the important things your team never seems to have time for, and stay on top of your day-to-day business.</p>
+    <div class="cmp__tabs" role="tablist" aria-label="Compare a human hire with an AI teammate">
+      <button class="cmp__tab" type="button" role="tab" id="cmp-tab-sales" aria-controls="cmp-sales" aria-selected="true">Sales Rep</button>
+      <button class="cmp__tab" type="button" role="tab" id="cmp-tab-marketing" aria-controls="cmp-marketing" aria-selected="false" tabindex="-1">Marketing Rep</button>
+      <button class="cmp__tab" type="button" role="tab" id="cmp-tab-ops" aria-controls="cmp-ops" aria-selected="false" tabindex="-1">Business Ops Rep</button>
+      <button class="cmp__tab" type="button" role="tab" id="cmp-tab-guest" aria-controls="cmp-guest" aria-selected="false" tabindex="-1">Guest Experience Rep</button>
+      <button class="cmp__tab" type="button" role="tab" id="cmp-tab-growth" aria-controls="cmp-growth" aria-selected="false" tabindex="-1">Growth Rep</button>
     </div>
+    <div class="cmp__panel" role="tabpanel" id="cmp-sales" aria-labelledby="cmp-tab-sales">
+      <div class="cmp__grid">
+        <div class="cmp__corner" aria-hidden="true"></div>
+        <div class="cmp__head cmp__head--h"><b>Additional human hire</b></div>
+        <div class="cmp__head cmp__head--ai"><b>AI Safari Sales Rep</b></div>
+        <div class="cmp__k">Capacity</div><div class="cmp__hc">Has to balance new sales opportunities with existing ones</div><div class="cmp__ai">Pursues new business while attending to existing opportunities</div>
+        <div class="cmp__k">Workload</div><div class="cmp__hc">Sales and business development</div><div class="cmp__ai">Hire to do one or more of the following sales jobs from start to finish: inbound sales, outbound sales, prospecting, enquiry management and sales insights.</div>
+        <div class="cmp__k">Availability</div><div class="cmp__hc">Working hours</div><div class="cmp__ai">Available 24/7</div>
+        <div class="cmp__k">Consistency</div><div class="cmp__hc">Sales activities can fall behind during busy periods</div><div class="cmp__ai">Carries out assigned sales tasks consistently, even during busy periods, nothing falls behind</div>
+        <div class="cmp__k">Autonomy</div><div class="cmp__hc">Work depends on individual initiative and availability</div><div class="cmp__ai">Gets sales work done without being told, even when your phone or computer is off. Checks in with your team whenever it needs their input or approval.</div>
+      </div>
+    </div>
+    <div class="cmp__panel" role="tabpanel" id="cmp-marketing" aria-labelledby="cmp-tab-marketing" hidden>
+      <div class="cmp__grid">
+        <div class="cmp__corner" aria-hidden="true"></div>
+        <div class="cmp__head cmp__head--h"><b>Additional human hire</b></div>
+        <div class="cmp__head cmp__head--ai"><b>AI Marketing Rep</b></div>
+        <div class="cmp__k">Capacity</div><div class="cmp__hc">Has to prioritize which marketing activities get attention</div><div class="cmp__ai">Works across several marketing channels at once</div>
+        <div class="cmp__k">Workload</div><div class="cmp__hc">Marketing and communications</div><div class="cmp__ai">Hire to do one or more of the following marketing jobs from start to finish: website content, SEO, email marketing, social media, online listening, reviews and marketing insights.</div>
+        <div class="cmp__k">Availability</div><div class="cmp__hc">Working hours</div><div class="cmp__ai">Available 24/7</div>
+        <div class="cmp__k">Consistency</div><div class="cmp__hc">Marketing often takes a back seat when business gets busy</div><div class="cmp__ai">Carries out assigned marketing tasks throughout the year, even when the team is busy</div>
+        <div class="cmp__k">Autonomy</div><div class="cmp__hc">Work depends on individual initiative and availability</div><div class="cmp__ai">Gets marketing work done without being told, even when your phone or computer is off. Checks in with your team whenever it needs their input or approval.</div>
+      </div>
+    </div>
+    <div class="cmp__panel" role="tabpanel" id="cmp-ops" aria-labelledby="cmp-tab-ops" hidden>
+      <div class="cmp__grid">
+        <div class="cmp__corner" aria-hidden="true"></div>
+        <div class="cmp__head cmp__head--h"><b>Additional human hire</b></div>
+        <div class="cmp__head cmp__head--ai"><b>AI Business Ops Rep</b></div>
+        <div class="cmp__k">Capacity</div><div class="cmp__hc">Administrative work can pile up faster than it gets done</div><div class="cmp__ai">Handles several administrative tasks at once</div>
+        <div class="cmp__k">Workload</div><div class="cmp__hc">Business administration and operations</div><div class="cmp__ai">Hire to do one or more of the following business operations jobs from start to finish: sales support, inbox management, administrative tasks, business records, supplier information and financial administration.</div>
+        <div class="cmp__k">Availability</div><div class="cmp__hc">Working hours</div><div class="cmp__ai">Available 24/7</div>
+        <div class="cmp__k">Consistency</div><div class="cmp__hc">Everyday admin work can pile up during busy periods</div><div class="cmp__ai">Stays on top of everyday admin work, outstanding tasks and deadlines</div>
+        <div class="cmp__k">Autonomy</div><div class="cmp__hc">Work depends on individual initiative and availability</div><div class="cmp__ai">Gets administrative work done without being told, even when your phone or computer is off. Checks in with your team whenever it needs their input or approval.</div>
+      </div>
+    </div>
+    <div class="cmp__panel" role="tabpanel" id="cmp-guest" aria-labelledby="cmp-tab-guest" hidden>
+      <div class="cmp__grid">
+        <div class="cmp__corner" aria-hidden="true"></div>
+        <div class="cmp__head cmp__head--h"><b>Additional human hire</b></div>
+        <div class="cmp__head cmp__head--ai"><b>AI Guest Experience Rep</b></div>
+        <div class="cmp__k">Capacity</div><div class="cmp__hc">Has to divide attention between different guests</div><div class="cmp__ai">Attends to several guests at the same time</div>
+        <div class="cmp__k">Workload</div><div class="cmp__hc">Guest care and customer service</div><div class="cmp__ai">Hire to do one or more of the following guest experience jobs from start to finish: guest preparation, pre-trip, during-trip and post-trip care, and guest experience insights.</div>
+        <div class="cmp__k">Availability</div><div class="cmp__hc">Working hours and on-call arrangements</div><div class="cmp__ai">Available 24/7</div>
+        <div class="cmp__k">Consistency</div><div class="cmp__hc">Some guests may receive less attention when the team is busy</div><div class="cmp__ai">Gives guests consistent attention before, during and after their safari</div>
+        <div class="cmp__k">Autonomy</div><div class="cmp__hc">Work depends on individual initiative and availability</div><div class="cmp__ai">Takes care of guests without being told, even when your phone or computer is off. Checks in with your team whenever it needs their input or approval.</div>
+      </div>
+    </div>
+    <div class="cmp__panel" role="tabpanel" id="cmp-growth" aria-labelledby="cmp-tab-growth" hidden>
+      <div class="cmp__grid">
+        <div class="cmp__corner" aria-hidden="true"></div>
+        <div class="cmp__head cmp__head--h"><b>Additional human hire</b></div>
+        <div class="cmp__head cmp__head--ai"><b>AI Growth Rep</b></div>
+        <div class="cmp__k">Capacity</div><div class="cmp__hc">Has to prioritize which revenue opportunities to pursue</div><div class="cmp__ai">Pursues several revenue opportunities at once</div>
+        <div class="cmp__k">Workload</div><div class="cmp__hc">Revenue growth and customer retention</div><div class="cmp__ai">Hire to do one or more of the following revenue growth jobs from start to finish: quote recovery, dormant enquiries, repeat customers and revenue insights.</div>
+        <div class="cmp__k">Availability</div><div class="cmp__hc">Working hours</div><div class="cmp__ai">Available 24/7</div>
+        <div class="cmp__k">Consistency</div><div class="cmp__hc">Past sales opportunities can be forgotten as new ones come in</div><div class="cmp__ai">Gives existing and past sales opportunities regular attention, even during busy periods</div>
+        <div class="cmp__k">Autonomy</div><div class="cmp__hc">Work depends on individual initiative and availability</div><div class="cmp__ai">Works on revenue opportunities without being told, even when your phone or computer is off. Checks in with your team whenever it needs their input or approval.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 7. CTA: the team group photo + the two buttons, on the green ═══════════════ -->
+<section class="cta cta--plain" id="contact">
+  <div class="cta__row">
+  <h2 class="cta__h">Ready to hire your<br><span class="dark__mute">first AI teammate?</span></h2>
+  <div class="cta__plain">
+    <img class="cta__group" loading="lazy" decoding="async" src="assets/images/team-mascots-group.webp" alt="The five Wandar AI teammates" width="1670" height="670" />
+    <div class="cta__btns">
+      <a href="#contact" class="btn btn--orange btn--sm" onclick="openModal('interest');return false;">Let’s chat</a>
+      <a href="#team" class="btn btn--line btn--sm">Meet your AI teammates</a>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -859,11 +941,11 @@
   </div>
 </div><!-- /modal-contact -->
 
-<script src="assets/js/aiteammate.js?v=20261128d"></script>
+<script src="assets/js/aiteammate.js?v=20261220w"></script>
 <script src="assets/js/modals.js"></script>
 <script>/* shareable link: getwandar.com/#early-access opens the "Interested? Let's chat" form */
 (function(){function chk(){if(location.hash==='#early-access')openModal('interest');}chk();addEventListener('hashchange',chk);})();</script>
-<script src="assets/js/work-in-motion.js?v=20261212z"></script>
+<script src="assets/js/work-in-motion.js?v=20261220a"></script>
 <script src="assets/js/mascot.js"></script>
 <script src="assets/js/analytics.js?v=20261128a" defer></script>
 </body>

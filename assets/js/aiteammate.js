@@ -52,6 +52,11 @@
   track.addEventListener('scroll', syncBtns, { passive: true });
   window.addEventListener('resize', syncBtns); syncBtns();
 
+  // ── Meet your new team: "And many more…" lengthens the card to show every job it can do ──
+  document.querySelectorAll('.tm__more').forEach(function (b) {
+    b.addEventListener('click', function () { var c = b.closest('.tm'), open = c.classList.toggle('is-open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Show less' : 'And many more…'; });
+  });
+
 
   // ── Founder note: signature "writes" itself in when the card comes into view ──
   var founder = document.querySelector('.founder');
@@ -170,6 +175,11 @@
     svg.textContent = '';
     // phones: the stage is not scaled; the same lines are drawn over the stacked layout
     var mobile = !desk.matches, s, H, VW;
+    if (!mobile && flow.classList.contains('is-v')) {   // desktop, side by side: no scaling; curves from every wish into the node and out to every possibility
+      flow.style.height = ''; flow.style.removeProperty('--s');
+      svg.setAttribute('viewBox', '0 0 ' + stage.clientWidth + ' ' + stage.offsetHeight);
+      drawSide(); return;
+    }
     if (mobile) { flow.style.height = ''; flow.style.removeProperty('--s'); s = 1; VW = stage.clientWidth; H = stage.offsetHeight; }
     else {
       s = Math.min(1, flow.clientWidth / W);
@@ -218,6 +228,42 @@
   }
 
 
+  // desktop side by side: faint curves for every wish and possibility; the active pair is drawn over them in orange
+  var MAP = [0, 2, 3, 4, 5, 6, 5, 7, 8, 9, 10, 8, 1];   // possibility -> the wish it answers
+  var act = null, cur = -1, tileD = [], cardD = [];
+  function drawSide() {
+    var base = stage.getBoundingClientRect();
+    function box(el) { var r = el.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; }
+    var n = box(node), nl = n.x + 2, nr = n.x + n.w - 2, ny = n.y + n.h / 2, cx = n.x + n.w / 2;
+    var tiles = Array.prototype.map.call(flow.querySelectorAll('.wish__tiles li'), box);
+    var cards = Array.prototype.map.call(flow.querySelectorAll('.wish__cards li'), box);
+    var top = Math.min(tiles[0].y, cards[0].y) - 10, bot = Math.max(tiles[tiles.length - 1].y + tiles[tiles.length - 1].h, cards[cards.length - 1].y + cards[cards.length - 1].h) + 10;
+    // straight lines: across from each item, straight down (or up) a shared rail, then straight across into the node; small rounded corners
+    var R = 10;
+    function elbow(x1, y1, bx, x2, y2) {
+      var dy = y2 - y1, sg = dy > 0 ? 1 : -1, r = Math.min(R, Math.abs(dy) / 2), dx = x2 > x1 ? 1 : -1;
+      if (Math.abs(dy) < 1) return 'M' + x1 + ' ' + y1 + 'H' + x2;
+      return 'M' + x1 + ' ' + y1 + 'H' + (bx - dx * r) + 'Q' + bx + ' ' + y1 + ' ' + bx + ' ' + (y1 + sg * r) + 'V' + (y2 - sg * r) + 'Q' + bx + ' ' + y2 + ' ' + (bx + dx * r) + ' ' + y2 + 'H' + x2;
+    }
+    var tr = Math.max.apply(null, tiles.map(function (t) { return t.x + t.w; })) + 8, cl = Math.min.apply(null, cards.map(function (c) { return c.x; })) - 8;
+    var bl = tr + (nl - tr) * 0.5, br = nr + (cl - nr) * 0.5;
+    tileD = tiles.map(function (t) { return elbow(t.x + t.w + 8, t.y + t.h / 2, bl, nl, ny); });
+    cardD = cards.map(function (c) { return elbow(nr, ny, br, c.x - 8, c.y + c.h / 2); });
+    tileD.concat(cardD).forEach(function (d) { make('path', { d: d, fill: 'none', stroke: '#e9e2d5', 'stroke-width': 1.2 }, svg); });
+    act = make('g', {}, svg);
+    if (cur >= 0) light(cur, true);
+  }
+  function light(k, still) {
+    cur = k;
+    Array.prototype.forEach.call(flow.querySelectorAll('.wish__tiles li'), function (t, i) { t.classList.toggle('is-lit', k >= 0 && i === MAP[k]); });
+    if (!act) return;
+    act.textContent = '';
+    if (k < 0) return;
+    var st = still ? 'animation:none;stroke-dashoffset:0' : '';
+    make('path', { d: tileD[MAP[k]], pathLength: 1, 'class': 'wish__act', style: st }, act);
+    make('path', { d: cardD[k], pathLength: 1, 'class': 'wish__act wish__act--r', style: st }, act);
+  }
+
   var raf = 0;
   function redraw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
   draw();
@@ -234,6 +280,11 @@
   }
   var step = 0, timer = 0, running = false;
   function tick() {
+    if (desk.matches && flow.classList.contains('is-v')) {   // desktop: light one wish, draw it through the node to its possibility, tick that possibility, move on
+      if (step < pills.length) { var k = step; light(k); timer = setTimeout(function () { pills[k].classList.add('is-on'); step++; timer = setTimeout(tick, 650); }, 750); }
+      else { timer = setTimeout(function () { Array.prototype.forEach.call(pills, function (p) { p.classList.remove('is-on'); }); light(-1); step = 0; timer = setTimeout(tick, 900); }, 2600); }
+      return;
+    }
     if (step < pills.length) { pills[step].classList.add('is-on'); step++; timer = setTimeout(tick, 550); }
     else { timer = setTimeout(function () { Array.prototype.forEach.call(pills, function (p) { p.classList.remove('is-on'); }); step = 0; timer = setTimeout(tick, 900); }, 2600); }
   }
@@ -244,8 +295,32 @@
     if (on) timer = setTimeout(tick, 400);
   }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { play(es[0].isIntersecting); }, { threshold: 0.25 }).observe(flow.querySelector('.wish__field'));
+    new IntersectionObserver(function (es) { play(es[0].isIntersecting); }, { threshold: 0.25 }).observe(flow.querySelector('.wish__cards'));
   } else {
     play(true);
   }
+})();
+
+/* ── "Grow your safari business with AI teammates" (#compare): rep tabs switch the comparison table ── */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.cmp__tab'));
+  if (!tabs.length) return;
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+    var bar = t.parentNode;   // phones: the tab row scrolls sideways, keep the chosen rep in view
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { ev.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
 })();

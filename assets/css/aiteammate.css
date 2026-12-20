@@ -1019,3 +1019,145 @@ button{font:inherit;cursor:pointer}
 
 /* team intro: both edges in line, like the founder note (not on phones: the narrow column leaves wide gaps) */
 @media (min-width:640px){.team__side p{text-align:justify}}
+
+/* ═══ Product staging (Hyperagent style): functions as one pill bar, no stage box, caption and pause hidden ═══ */
+.fnpills{display:flex;width:max-content;max-width:100%;margin:0 auto;gap:4px;padding:5px;border:0;border-radius:999px;background:#f1f0ec;overflow-x:auto;scrollbar-width:none}
+.fnpills::-webkit-scrollbar{display:none}
+.fnpill,.fnpill:not(.is-on){flex:0 0 auto;background:transparent;border-radius:999px;padding:6px 20px 6px 7px;gap:10px;font-size:16px}
+.fnpill .fn-ic,.fnpill.is-on .fn-ic,.fnpill[data-fn] .fn-ic{width:34px;height:34px}
+.fnpill:hover:not(:disabled):not(.is-on){background:rgba(255,255,255,.75)}
+.fnpill.is-on,.fnpill.is-on:hover{background:var(--text-primary);color:#fff;font-weight:600}
+#functions .wgrid .grid{border:0;background:none}
+#functions .wim .tile{background:none;padding:24px 0 8px}
+#functions .wim .stagefoot{display:none}
+@media (max-width:1023px){.fnpill,.fnpill:not(.is-on){padding:5px 16px 5px 6px;font-size:15px}}
+
+/* Meet your new team: "What I can do" with the first three jobs; "And many more…" lengthens that card to show every job */
+.tm__foot{flex-direction:column;align-items:stretch;gap:8px;padding:2px 20px 18px}
+.tm__foot .tm__can{margin:0 0 2px;min-height:0;font-size:15px;line-height:1.3;color:#2d4d31;opacity:.8}
+.tm__jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tm__jobs li{display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(255,255,255,.72);border:1px solid rgba(45,77,49,.12);border-radius:12px;font-size:15.5px;font-weight:600;line-height:1.25;color:#1f3a24}
+.tm__jobs li:nth-child(n+4){display:none}
+.tm.is-open .tm__jobs li{display:flex}
+.tm__jobs svg{width:20px;height:20px;flex:none;fill:none;stroke:#2d4d31;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tm__more{align-self:center;margin-top:auto;border:0;background:none;padding:6px 8px 0;font:inherit;font-size:14px;color:#2d4d31;opacity:.75;cursor:pointer}
+.tm__more:hover{opacity:1;text-decoration:underline}
+.team__track:has(.tm.is-open){align-items:flex-start}   /* only the opened card grows */
+
+/* wishlist, desktop: side by side like the reference — wishes left, Wandar node on the centre line, possibilities right; one wish -> possibility pair lights up at a time, the rest stays faint */
+@media (min-width:980px){
+  .wish__flow.is-v{height:auto!important}
+  .wish__flow.is-v .wish__stage{position:relative;left:auto;top:auto;width:auto;max-width:1400px;margin:0 auto;transform:none;display:grid;grid-template-columns:1fr clamp(240px,30vw,520px) 1fr}
+  .wish__flow.is-v .wish__arc,.wish__flow.is-v .wish__core,.wish__flow.is-v .wish__field{display:contents}
+  .wish__flow.is-v .wish__intro{grid-column:1/-1;grid-row:1}
+  .wish__flow.is-v .wish__sub{grid-column:1/-1;grid-row:2;justify-self:center;max-width:720px;text-wrap:wrap;margin:14px 0 0;text-align:center}
+  .wish__flow.is-v .wish__eyebrow{grid-column:1;grid-row:3;align-self:start;justify-self:end;margin:60px 0 0;line-height:1.2;text-align:right}
+  .wish__flow.is-v .wish__h--out{grid-column:3;grid-row:3;align-self:start;justify-self:start;position:relative;left:auto;top:auto;transform:none;margin:60px 0 0;white-space:normal;text-align:left}
+  .wish__flow.is-v .wish__tiles,.wish__flow.is-v .wish__cards{grid-row:4;position:relative;height:590px;margin:30px 0 0;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;gap:0;max-width:none}
+  .wish__flow.is-v .wish__tiles{grid-column:1;align-items:flex-end}
+  .wish__flow.is-v .wish__cards{grid-column:3;align-items:flex-start}
+  .wish__flow.is-v .wish__tiles li{position:relative;left:auto;top:auto;flex-direction:row;justify-content:flex-start;width:auto;height:36px;padding:0 14px 0 6px;gap:9px;border-radius:9px;background:#fff;border:1px solid #ebe7df;box-shadow:0 3px 10px rgba(45,77,49,.07);text-align:left;transition:border-color .3s,box-shadow .3s}
+  .wish__flow.is-v .wish__tiles svg{width:24px;height:24px;padding:4px}
+  .wish__flow.is-v .wish__tiles span{font-size:13.5px;font-weight:600;white-space:nowrap;transition:color .3s}
+  .wish__flow.is-v .wish__tiles li.is-lit{border-color:var(--safari-secondary);box-shadow:0 6px 16px rgba(212,123,15,.22)}
+  .wish__flow.is-v .wish__tiles li.is-lit span{color:var(--safari-secondary)}
+  .wish__flow.is-v .wish__cards li{height:36px}
+  .wish__flow.is-v .wish__hub{grid-column:2;grid-row:4;align-self:center;justify-self:center;margin:30px 0 0}
+  .wish__flow.is-v .wish__eyebrow{font-size:calc(clamp(18px,1.7vw,24px) / var(--s,1));font-weight:500;line-height:1.1;letter-spacing:-.03em;color:#2d4d31}
+  .wish__flow.is-v .wish__tiles li:not(.is-lit){filter:grayscale(1);opacity:.55}
+  .wish__flow.is-v .wish__tiles li{transition:border-color .3s,box-shadow .3s,filter .3s,opacity .3s}
+  .wish__act{fill:none;stroke:var(--safari-secondary);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:wishDraw .45s ease-out forwards}
+  .wish__act--r{animation-delay:.35s}
+}
+@keyframes wishDraw{to{stroke-dashoffset:0}}
+
+/* ═══ 6b. Human hire vs AI teammate — on the green band, runs straight into the CTA. Table: text tabs over a full-width rule, the AI column is a cream panel running out to the right edge ═══ */
+.cmp{background:var(--dark-bg);color:var(--ivory);padding:110px 0 0;overflow:hidden}
+.cmp__h{margin-bottom:16px}
+.cmp__sub{max-width:720px;margin:0 auto;text-align:center;font-size:clamp(16px,1.3vw,18px);line-height:1.55;font-weight:300;color:var(--ivory);text-wrap:balance}
+.cmp__tabs{position:relative;display:flex;gap:34px;max-width:1180px;margin:40px auto 0}
+.cmp__tabs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,245,234,.16)}
+.cmp__tab{position:relative;font:inherit;font-size:15px;font-weight:500;padding:0 0 16px;border:0;background:none;color:rgba(255,245,234,.55);cursor:pointer;white-space:nowrap;transition:color .2s}
+.cmp__tab:hover{color:var(--ivory)}
+.cmp__tab[aria-selected="true"]{color:var(--ivory)}
+.cmp__tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--safari-secondary);z-index:1}
+.cmp__tab:focus-visible{outline:2px solid var(--ivory);outline-offset:4px;border-radius:4px}
+.cmp__grid{display:grid;grid-template-columns:190px 1fr 1fr;max-width:1180px;margin:0 auto}
+.cmp__grid>*{position:relative;padding:16px 28px;border-top:1px solid rgba(255,245,234,.12);font-size:14.5px;line-height:1.55}
+.cmp__corner,.cmp__head{border-top:0}
+.cmp__k{padding-left:0;font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:var(--ivory)}
+.cmp__hc{color:rgba(255,245,234,.66)}
+.cmp__ai{background:#fffaf2;color:var(--dark-bg);font-size:15px;border-top-color:rgba(45,77,49,.12)}
+@media (min-width:761px){
+  .cmp{padding-bottom:24px}
+  .cmp__grid>*:nth-last-child(-n+3){border-bottom:1px solid rgba(255,245,234,.12)}
+  .cmp__grid>.cmp__ai:last-child{border-bottom-color:rgba(45,77,49,.12)}
+  .cmp__grid>.cmp__ai:last-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:#fffaf2}
+}
+.cmp__head{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding-top:22px;padding-bottom:18px}
+.cmp__head b{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.cmp__head span{font-size:12.5px;color:rgba(255,245,234,.6)}
+.cmp__head--ai{background:#fffaf2;color:var(--dark-bg)}
+.cmp__head--ai b{font-size:25px}
+.cmp__big{display:block;margin-bottom:4px;font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--safari-secondary)}
+@media (max-width:760px){
+  .cmp{padding-top:80px}
+  .cmp__tabs{gap:24px;margin:36px -24px 0;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+  .cmp__tabs::-webkit-scrollbar{display:none}
+  .cmp__grid{grid-template-columns:1fr 1fr}
+  .cmp__corner{display:none}
+  .cmp__grid>*{padding:16px 14px;font-size:14px}
+  .cmp__head{padding:22px 14px 18px}
+  .cmp__head b,.cmp__head--ai b{font-size:17px}
+  .cmp__grid{column-gap:10px}
+  .cmp__head--h{padding-left:0}
+  .cmp__k{grid-column:1/-1;padding:20px 0 10px;font-size:17px}
+  .cmp__hc{border-top:0;padding:12px 4px 0 0;font-size:13.5px;line-height:1.5}
+  .cmp__ai{border-top:0;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+  .cmp__hc,.cmp__ai{margin-bottom:18px}
+  .cmp__head{margin-bottom:6px}
+  .cmp__grid>*:last-child{margin-bottom:8px}
+  .cmp__head--ai{border-radius:10px}
+  .cmp__big{font-size:26px}
+}
+/* CTA without the boarding pass: group photo centred on the green, the two buttons under it */
+.cta__plain{display:flex;flex-direction:column;align-items:center;width:min(560px,100%)}
+.cta__group{width:100%;height:auto}
+.cta--plain .cta__btns{justify-content:center;margin-top:28px}
+.cta__row{display:flex;align-items:center;justify-content:center;gap:72px;width:min(1100px,100%)}
+.cta--plain .cta__h{max-width:none;color:var(--ivory);flex:none}
+@media (max-width:860px){.cta__row{flex-direction:column;gap:36px;text-align:center}}
+
+/* phones: team carousel keeps the page gutter when it snaps; wishlist title matches "Just Now Possible"; wishlist headline breaks cleanly */
+.team__track{scroll-padding-inline:max(24px,calc((100% - 1200px)/2))}
+@media (max-width:979.98px){
+  .wish__eyebrow{font-size:clamp(18px,1.7vw,24px);font-weight:500;line-height:1.1;letter-spacing:-.03em;color:#2d4d31}
+}
+@media (max-width:620px){
+  .wish__intro .wish__h br:first-of-type{display:none}
+}
+/* CTA group photo: the wide waist-up shot — a bit wider, and its cropped bottom edge fades into the green */
+.cta--plain .cta__plain{width:min(640px,100%)}
+.cta__group{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+.cta--plain .cta__h{font-size:clamp(34px,4.6vw,60px);line-height:1.05;letter-spacing:-.035em}
+.fword{width:min(1640px,90%);margin:0 auto;padding:0 0 clamp(24px,3vw,48px)}   /* full letters, nothing cut at the bottom, a little smaller */
+/* hero band, ref mixpanel.com/enterprise: inset card with a white edge and rounded corners; deep green at the top glowing lighter towards the bottom; no grid texture */
+.hero__band{margin:0 10px;border-radius:44px;background:
+  radial-gradient(60% 55% at 50% 112%,rgba(150,226,170,.55),transparent 70%),
+  radial-gradient(38% 40% at 82% 100%,rgba(212,170,90,.22),transparent 72%),
+  radial-gradient(38% 40% at 18% 100%,rgba(111,224,180,.20),transparent 72%),
+  linear-gradient(180deg,#0c1f11 0%,#13301a 32%,#22492b 62%,#3f7a4c 100%)}
+.hero__band::after{display:none}
+@media (max-width:620px){.hero__band{margin:0 6px;border-radius:28px}}
+/* nav, ref mixpanel.com: no divider line under it, a slimmer bar, the CTA as a pill with a chevron */
+.nav{border-bottom:0}
+.nav__in{height:64px}
+.nav__cta{border-radius:999px;padding:10px 16px 10px 18px;gap:8px}
+.nav__cta::after{content:"";width:6px;height:6px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:2px}
+/* hero gradient, closer to mixpanel: near-black green at the top, vivid green through the middle, a bright warm sunrise glow along the bottom with darker corners; extra room at the bottom so the glow sits below the text */
+.hero__band{padding-bottom:190px;background:
+  radial-gradient(34% 46% at 0% 100%,rgba(5,18,9,.85),transparent 70%),
+  radial-gradient(34% 46% at 100% 100%,rgba(5,18,9,.85),transparent 70%),
+  radial-gradient(62% 34% at 50% 100%,#b8efc4 0%,#8fdca6 18%,rgba(92,190,124,.9) 40%,rgba(58,146,85,.55) 62%,transparent 82%),
+  linear-gradient(180deg,#07150b 0%,#0d2613 24%,#17472a 48%,#24713f 70%,#3a9255 100%)}
+@media (max-width:1023px){.hero__band{padding-bottom:40px}}
